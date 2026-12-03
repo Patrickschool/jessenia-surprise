@@ -1,0 +1,417 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: linear-gradient(
+        135deg,
+        #160d26,
+        #49213f,
+        #9c426d
+    );
+    color: white;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    padding: 40px 25px;
+    animation: appear 2s ease;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+    margin-bottom: 25px;
+}
+
+.small-text {
+    color: #ffb6d5;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 65px);
+    color: #ffd6e8;
+    margin-bottom: 25px;
+    text-shadow: 0 0 25px #ff75b5;
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #f8dce9;
+    margin-bottom: 35px;
+}
+
+button {
+    padding: 17px 35px;
+    border: 1px solid #ffc4df;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #e84d91, #a82e75);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 25px #e84d91;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #ff9bc8;
+}
+
+.footer {
+    margin-top: 40px;
+    color: #eabbd2;
+    font-size: 13px;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating star background */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 20%, white, transparent),
+        radial-gradient(3px 3px at 40% 80%, #ffd6e8, transparent),
+        radial-gradient(2px 2px at 85% 65%, white, transparent),
+        radial-gradient(2px 2px at 15% 75%, white, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 4s infinite alternate;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.3;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Floating hearts */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #ff8fba 2px, transparent 3px);
+    background-size: 180px 180px;
+    opacity: 0.25;
+    animation: floatHearts 15s linear infinite;
+}
+
+@keyframes floatHearts {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-180px);
+    }
+}
+
+/* Hide screens when not active */
+
+.hidden {
+    display: none !important;
+}
+
+/* Envelope screen */
+
+.letter-screen {
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    padding: 30px;
+    animation: appear 1.5s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.envelope {
+    width: 180px;
+    height: 125px;
+    margin: 30px auto;
+    background: linear-gradient(135deg, #ffb6d5, #e84d91);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 40px #ff75b5;
+    animation: envelopeFloat 2s infinite ease-in-out;
+}
+
+.envelope-heart {
+    font-size: 55px;
+}
+
+@keyframes envelopeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Love letter */
+
+.letter-content {
+    width: 90%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+.letter-paper {
+    background: #fff0f5;
+    color: #54243e;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 0 40px #ff75b5;
+    line-height: 1.9;
+}
+
+.letter-paper h1 {
+    font-size: 32px;
+    color: #b83270;
+    margin-bottom: 25px;
+}
+
+.letter-paper p {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    color: #b83270;
+}
+
+/* BIG QUESTION SCREEN */
+
+.proposal-screen {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+    padding: 30px 20px;
+    animation: appear 1.5s ease;
+}
+
+.proposal-heart {
+    font-size: 85px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 20px #ff75b5);
+}
+
+.proposal-message {
+    color: #f8dce9;
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 25px 0;
+}
+
+.proposal-screen h2 {
+    color: #ffd6e8;
+    font-size: 28px;
+    margin: 30px 0;
+    text-shadow: 0 0 15px #ff75b5;
+}
+
+.proposal-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* FINAL YES SCREEN */
+
+.final-screen {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 90%;
+    max-width: 650px;
+    padding: 30px 20px;
+    animation: appear 2s ease;
+}
+
+.celebration-heart {
+    font-size: 100px;
+    animation: heartbeat 1s infinite;
+    filter: drop-shadow(0 0 30px #ff75b5);
+    margin-bottom: 20px;
+}
+
+.final-screen h1 {
+    font-size: clamp(45px, 9vw, 75px);
+}
+
+.final-screen h2 {
+    color: #ffd6e8;
+    margin: 25px 0;
+}
+
+.final-message {
+    font-size: 19px;
+    line-height: 2;
+    color: #f8dce9;
+}
+
+.ending {
+    text-shadow: 0 0 20px #ff75b5;
+}
+
+.celebration {
+    background: linear-gradient(
+        135deg,
+        #310d35,
+        #8c2861,
+        #d34c91
+    );
+    animation: celebrationGlow 4s infinite alternate;
+}
+
+@keyframes celebrationGlow {
+    from {
+        background-position: 0% 50%;
+    }
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+#continueButton {
+    margin-top: 25px;
+}
+
+/* Animated opening envelope */
+.envelope {
+    position: relative;
+    overflow: visible;
+    perspective: 800px;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    background: #ff8fba;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.9s ease;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope.open {
+    animation: envelopeOpen 1s ease forwards;
+}
+
+@keyframes envelopeOpen {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+.envelope-heart {
+    position: relative;
+    z-index: 4;
+}
+
+/* Floating romantic particles */
+.romantic-particle {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear forwards;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.8; }
+    85% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* YES celebration confetti */
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    z-index: 10;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
